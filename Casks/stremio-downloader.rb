@@ -13,7 +13,8 @@ cask "stremio-downloader" do
 
   caveats <<~EOS
     Stremio Downloader is ad-hoc signed but not notarized by Apple.
-    Install with --no-quarantine to skip the Gatekeeper prompt, or allow the app
-    on first launch in System Settings → Privacy & Security → Open Anyway.
+    After installing or upgrading, allow it on first launch (right-click → Open),
+    or clear the quarantine attribute:
+      xattr -dr com.apple.quarantine "/Applications/Stremio Downloader.app"
   EOS
 end
